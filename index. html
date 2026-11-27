@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IntentOS | AI Learning Universe</title>
+<style>
+:root{
+  --bg:#080d1c;--panel:#111a30;--panel2:#172440;
+  --blue:#4f8cff;--cyan:#36d9e8;--text:#f4f7ff;
+  --muted:#9baac7;--border:#263653;--green:#3ddc97;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:radial-gradient(circle at top,#14264b,#080d1c 55%);
+  color:var(--text);font-family:Inter,Arial,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+  position:sticky;top:0;z-index:5;background:#0a1225ee;
+  border-bottom:1px solid var(--border);backdrop-filter:blur(15px);
+  padding:14px 5%;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button,.btn{
+  background:var(--panel2);border:1px solid var(--border);
+  color:white;padding:10px 14px;border-radius:11px;
+}
+nav button:hover,.btn:hover{border-color:var(--cyan)}
+.primary{
+  background:linear-gradient(110deg,var(--blue),#7658e8);
+  border:0;color:white;font-weight:700;
+}
+.container{width:min(1150px,92%);margin:30px auto}
+.hero{
+  padding:45px 25px;border:1px solid var(--border);
+  border-radius:25px;background:linear-gradient(130deg,#142c53,#111a30);
+  text-align:center;box-shadow:0 20px 70px #0005;
+}
+.hero h1{font-size:clamp(30px,6vw,56px);margin:10px 0}
+.hero h1 span{color:var(--cyan)}
+.hero p{color:var(--muted);line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{
+  background:linear-gradient(145deg,var(--panel),#0e172b);
+  border:1px solid var(--border);border-radius:18px;padding:20px;
+  margin:15px 0;
+}
+.card h3{margin-top:5px}
+.muted{color:var(--muted);line-height:1.6}
+.section-title{font-size:25px;margin:35px 0 12px}
+input,textarea,select{
+  width:100%;background:#091226;border:1px solid var(--border);
+  border-radius:11px;padding:13px;color:white;outline:none;margin:7px 0;
+}
+input:focus,textarea:focus{border-color:var(--cyan)}
+textarea{min-height:130px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1}
+.status{font-size:13px;color:var(--muted);margin:8px 0}
+.output{
+  background:#080f20;border:1px solid var(--border);
+  border-radius:12px;padding:15px;min-height:65px;
+  white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere;
+}
+.chatbox{
+  height:350px;overflow-y:auto;background:#080f20;
+  border:1px solid var(--border);border-radius:14px;padding:12px;
+}
+.msg{padding:12px;margin:9px 0;border-radius:12px;white-space:pre-wrap;line-height:1.6}
+.user{background:#19365f;margin-left:12%}
+.ai{background:#17233b;margin-right:8%}
+.small{font-size:12px;color:var(--muted)}
+a{color:var(--cyan)}
+footer{text-align:center;color:var(--muted);padding:30px}
+.hidden{display:none!important}
+@media(max-width:600px){
+ header{padding:12px}
+ nav{width:100%}
+ nav button{flex:1;font-size:12px;padding:9px 5px}
+ .container{width:94%;margin:18px auto}
+ .hero{padding:30px 16px}
+ .row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Intent<span>OS</span> ✦</div>
+  <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('chat')">AI Chat</button>
+    <button onclick="showPage('writing')">Writing Studio</button>
+    <button onclick="showPage('courses')">Courses</button>
+    <button onclick="showPage('settings')">API Settings</button>
+  </nav>
+</header>
+
+<main class="container">
+
+<!-- HOME -->
+<section id="home" class="page">
+  <div class="hero">
+    <div>✦ THE NEXT GENERATION LEARNING PLATFORM</div>
+    <h1>Welcome to <span>IntentOS</span></h1>
+    <p>Learn smarter. Create better. Explore the future with AI.</p>
+    <button class="btn primary" onclick="showPage('chat')">Start AI Learning →</button>
+    <button class="btn" onclick="showPage('writing')">Open Writing Studio</button>
+  </div>
+
+  <h2 class="section-title">Your Learning Universe</h2>
+  <div class="grid">
+    <div class="card"><h3>🤖 AI Tutor</h3><p class="muted">Ask questions and learn with your own Gemini API Key.</p><button class="btn" onclick="showPage('chat')">Open Chat</button></div>
+    <div class="card"><h3>✍️ Writing Studio</h3><p class="muted">Improve grammar, spelling and writing clarity.</p><button class="btn" onclick="showPage('writing')">Start Writing</button></div>
+    <div class="card"><h3>📚 Study Courses</h3><p class="muted">Explore school, higher secondary and vocational learning.</p><button class="btn" onclick="showPage('courses')">Explore</button></div>
+    <div class="card"><h3>🔐 Personal API</h3><p class="muted">Connect your own Gemini API Key.</p><button class="btn" onclick="showPage('settings')">Connect AI</button></div>
+  </div>
+
+  <h2 class="section-title">How to create your Gemini API Key</h2>
+  <div class="card">
+    <p class="muted">Follow the official Google guide to create your own API Key.</p>
+    <ol class="muted">
+      <li>Open Google AI Studio.</li>
+      <li>Sign in with your Google Account.</li>
+      <li>Choose Create API Key.</li>
+      <li>Copy your key.</li>
+      <li>Open IntentOS API Settings and paste it.</li>
+      <li>Test your connection.</li>
+    </ol>
+    <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Create Gemini API Key ↗</a>
+    <div class="card">
+      <h3>🎬 Official API tutorial</h3>
+      <p class="muted">Google for Developers – Gemini Interactions API introduction.</p>
+      <a href="https://www.youtube.com/watch?v=iOK1-b_9Dlg" target="_blank" rel="noopener">Watch Google API Tutorial ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- CHAT -->
+<section id="chat" class="page hidden">
+  <h2 class="section-title">🤖 IntentOS AI Tutor</h2>
+  <p class="muted">Ask questions in Malayalam or English.</p>
+  <div id="chatBox" class="chatbox">
+    <div class="msg ai">Hello! Welcome to IntentOS AI Tutor. Ask me a question to begin.</div>
+  </div>
+  <textarea id="chatInput" placeholder="Type your question here..."></textarea>
+  <div class="row">
+    <button class="btn primary" onclick="sendChat()">Send Message ↗</button>
+    <button class="btn" onclick="clearChat()">Clear Chat</button>
+  </div>
+  <div id="chatStatus" class="status">Connect your API Key in Settings to start.</div>
+</section>
+
+<!-- WRITING -->
+<section id="writing" class="page hidden">
+  <h2 class="section-title">✍️ AI Writing Studio</h2>
+  <p class="muted">Improve your own writing while keeping your original meaning and ideas.</p>
+  <textarea id="writingInput" placeholder="Paste your writing or AI-generated draft here..."></textarea>
+  <label class="muted">Choose an action</label>
+  <select id="writingMode">
+    <option value="correct">Grammar, spelling and punctuation</option>
+    <option value="natural">Rewrite in natural student-friendly language</option>
+    <option value="explain">Explain mistakes and suggested corrections</option>
+    <option value="malayalam">Improve Malayalam writing</option>
+    <option value="english">Improve English writing</option>
+    <option value="summary">Create a clear short summary</option>
+  </select>
+  <button class="btn primary" onclick="improveWriting()">Improve My Writing ✨</button>
+  <div id="writingStatus" class="status"></div>
+  <h3>AI Result</h3>
+  <div id="writingOutput" class="output">Your improved writing will appear here.</div>
+  <br>
+  <button class="btn" onclick="copyWriting()">Copy Result</button>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="page hidden">
+  <h2 class="section-title">📚 Learning Hub</h2>
+  <p class="muted">Choose your learning level.</p>
+  <div class="grid">
+    <div class="card"><h3>Classes 1–10</h3><p class="muted">School learning resources.</p></div>
+    <div class="card"><h3>Plus One</h3><p class="muted">Higher Secondary First Year.</p></div>
+    <div class="card"><h3>Plus Two</h3><p class="muted">Higher Secondary Second Year.</p></div>
+    <div class="card"><h3>VHSE</h3><p class="muted">Vocational Higher Secondary Education.</p></div>
+    <div class="card"><h3>JSD</h3><p class="muted">Junior Software Developer learning.</p></div>
+    <div class="card"><h3>Code Lab</h3><p class="muted">Programming practice and explanations.</p></div>
+  </div>
+  <div class="card">
+    <h3>📖 Course Library</h3>
+    <p class="muted">Add your verified course names, notes, PDFs and lesson links here. The full original course catalogue must be imported from your IntentOS source file.</p>
+  </div>
+  <div class="card">
+    <h3>🎓 Certificate Academy</h3>
+    <p class="muted">Course exams, practical tasks and certificates can be connected to the secure backend in the full deployment.</p>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="page hidden">
+  <h2 class="section-title">🔐 Personal AI Settings</h2>
+  <div class="card">
+    <h3>Connect your own Gemini API Key</h3>
+    <p class="muted">Each visitor can enter their own key in their browser session.</p>
+    <input id="apiKey" type="password" placeholder="Paste your Gemini API Key here">
+    <div class="row">
+      <button class="btn" onclick="toggleKey()">Show / Hide</button>
+      <button class="btn primary" onclick="saveKey()">Use Key</button>
+      <button class="btn" onclick="testKey()">Test Connection</button>
+      <button class="btn" onclick="removeKey()">Remove Key</button>
+    </div>
+    <div id="keyStatus" class="status">No API Key connected.</div>
+    <p class="small">Your key is kept in temporary browser memory in this demo. It is not saved to localStorage. Refreshing or closing the page removes it.</p>
+  </div>
+  <div class="card">
+    <h3>API Key Help</h3>
+    <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Create a Gemini API Key ↗</a>
+    <p class="small">Never share your API Key with anyone. Usage limits and possible charges depend on your Google account and API plan.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  IntentOS © 2026 · AI Learning Universe
+  <p class="small">Learning • Creativity • Technology</p>
+</footer>
+
+<script>
+let geminiKey = "";
+let chatHistory = [];
+
+const MODEL = "gemini-3.8-flash";
+const API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function toggleKey(){
+  const field=document.getElementById("apiKey");
+  field.type=field.type==="password"?"text":"password";
+}
+
+function saveKey(){
+  const value=document.getElementById("apiKey").value.trim();
+  if(!value){
+    setKeyStatus("Please paste your API Key first.");
+    return;
+  }
+  geminiKey=value;
+  document.getElementById("apiKey").value="";
+  setKeyStatus("Key added to temporary session memory. Test the connection.");
+}
+
+function removeKey(){
+  geminiKey="";
+  document.getElementById("apiKey").value="";
+  setKeyStatus("API Key removed from this page session.");
+}
+
+function setKeyStatus(message){
+  document.getElementById("keyStatus").textContent=message;
+}
+
+async function askGemini(prompt){
+  if(!geminiKey) throw new Error("Please add your Gemini API Key in API Settings.");
+
+  const response=await fetch(API_URL,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "x-goog-api-key":geminiKey
+    },
+    body:JSON.stringify({
+      model:MODEL,
+      input:prompt
+    })
+  });
+
+  const data=await response.json();
+
+  if(!response.ok){
+    throw new Error(data.error?.message || "API request failed. Check your key and API access.");
+  }
+
+  let answer="";
+  if(data.output_text) answer=data.output_text;
+
+  if(!answer && Array.isArray(data.steps)){
+    for(const step of data.steps){
+      if(step.type==="model_output" && Array.isArray(step.content)){
+        answer+=step.content
+          .filter(item=>item.type==="text")
+          .map(item=>item.text)
+          .join("\n");
+      }
+    }
+  }
+
+  if(!answer) throw new Error("The AI returned no readable text.");
+  return answer;
+}
+
+async function testKey(){
+  const status=document.getElementById("keyStatus");
+  if(!geminiKey){
+    status.textContent="Add your API Key first.";
+    return;
+  }
+  status.textContent="Testing Gemini connection...";
+  try{
+    const result=await askGemini("Reply with exactly: IntentOS AI connection successful.");
+    status.textContent="✓ Connected successfully: "+result;
+  }catch(error){
+    status.textContent="Connection error: "+error.message;
+  }
+}
+
+function addMessage(text,type){
+  const box=document.getElementById("chatBox");
+  const div=document.createElement("div");
+  div.className="msg "+type;
+  div.textContent=text;
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+}
+
+async function sendChat(){
+  const input=document.getElementById("chatInput");
+  const text=input.value.trim();
+  if(!text) return;
+
+  input.value="";
+  addMessage(text,"user");
+  document.getElementById("chatStatus").textContent="AI is thinking...";
+
+  chatHistory.push({role:"Student",text});
+
+  const prompt=
+    "You are IntentOS AI Tutor. Help students learn safely and clearly. "+
+    "Reply in the language used by the student, Malayalam or English. "+
+    "Explain step by step when useful. Do not simply do schoolwork without helping the student understand.\n\n"+
+    chatHistory.slice(-12).map(m=>m.role+": "+m.text).join("\n\n")+
+    "\n\nAI Tutor:";
+
+  try{
+    const answer=await askGemini(prompt);
+    addMessage(answer,"ai");
+    chatHistory.push({role:"Tutor",text:answer});
+    document.getElementById("chatStatus").textContent="Response received.";
+  }catch(error){
+    addMessage("Error: "+error.message,"ai");
+    document.getElementById("chatStatus").textContent=error.message;
+  }
+}
+
+function clearChat(){
+  chatHistory=[];
+  document.getElementById("chatBox").innerHTML=
+    '<div class="msg ai">Chat cleared. Ask a new question!</div>';
+  document.getElementById("chatStatus").textContent="New conversation.";
+}
+
+async function improveWriting(){
+  const input=document.getElementById("writingInput").value.trim();
+  const mode=document.getElementById("writingMode").value;
+  const output=document.getElementById("writingOutput");
+  const status=document.getElementById("writingStatus");
+
+  if(!input){
+    status.textContent="Please paste your writing first.";
+    return;
+  }
+
+  const instructions={
+    correct:"Correct grammar, spelling, punctuation and sentence structure. Preserve the original meaning.",
+    natural:"Rewrite in natural, clear, student-friendly language. Preserve the student's own ideas and voice.",
+    explain:"Identify writing mistakes, explain why they are mistakes, and show corrected examples.",
+    malayalam:"Improve the Malayalam writing, spelling, grammar and clarity without changing its meaning.",
+    english:"Improve the English writing, grammar, spelling and clarity without changing its meaning.",
+    summary:"Create a clear and accurate short summary. Preserve the important points."
+  };
+
+  status.textContent="Writing Studio is working...";
+  output.textContent="Please wait...";
+
+  const prompt=
+    "You are IntentOS AI Writing Coach. Help the student learn and improve their own writing. "+
+    "Do not claim that AI-written work is unaided human work. Preserve the original ideas and explain important changes.\n\n"+
+    "Task: "+instructions[mode]+"\n\nStudent text:\n"+input;
+
+  try{
+    const result=await askGemini(prompt);
+    output.textContent=result;
+    status.textContent="Writing improvement completed.";
+  }catch(error){
+    output.textContent="Could not process the writing.";
+    status.textContent=error.message;
+  }
+}
+
+function copyWriting(){
+  const text=document.getElementById("writingOutput").textContent;
+  if(!text) return;
+  navigator.clipboard.writeText(text)
+    .then(()=>alert("Result copied."))
+    .catch(()=>alert("Copy is unavailable in this browser."));
+}
+</script>
+</body>
+</html>
